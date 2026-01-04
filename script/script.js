@@ -14,6 +14,7 @@ const playlistImg = document.getElementById("playlistImg");
 const playlistDiv = document.getElementById("playlist");
 const playlistSongs = document.getElementById("playlistSongs");
 const searchInput = document.getElementById("searchInput");
+const palylistBackBtn = document.querySelector(".back-btn");
 
 const songs = [
   { songName: "52 Bars - Karan Aujla",  title: "52 bar", artist: "Karan Aujla", img: "karan"},
@@ -38,14 +39,14 @@ const songs = [
 //   { songName: "GAME___Full_Video___Shooter_Kahlon___Sidhu_Moose_Wala___Hunny_PK_Films___Gold_Media___5911_Records(256k)", title: "game", artist: "Sidhu Moose Wala", img: "sidhu" },
   { songName: "goli vajji", title: "goli bajji", artist: "Sidhu Moose Wala", img: "sidhu" },
 //   { songName: "INVINCIBLE__Official_Audio__Sidhu_Moose_Wala___Stefflon_Don_l_Steel_Bangelz___The_Kidd___Moosetape(256k)", title: "invincible", artist: "Sidhu Moose Wala", img: "sidhu" },
-//   { songName: "Just_Listen___Official_Music_Video___Sidhu_Moose_Wala_ft._Sunny_Malton___BYG_BYRD___Humble_Music(256k)", title: "just listen", artist: "Sidhu Moose Wala", img: "sidhu" },
-//   { songName: "Hood_Famous_Navaan_Sandhu", title: "hood famous", artist: "Navaan Sandhu", img: "navaan" },
+  { songName: "Just_Listen___Official_Music_Video___Sidhu_Moose_Wala_ft._Sunny_Malton___BYG_BYRD___Humble_Music(256k)", title: "just listen", artist: "Sidhu Moose Wala", img: "sidhu" },
+  { songName: "Hood_Famous_Navaan_Sandhu", title: "hood famous", artist: "Navaan Sandhu", img: "navaan" },
 //   { songName: "LEGEND_-_SIDHU_MOOSE_WALA___The_Kidd___Gold_Media___Latest_Punjabi_Songs_2020(256k)", title: "legend", artist: "Sidhu Moose Wala", img: "sidhu" },
 //   { songName: "LEVELS_-_Official_Video___Sidhu_Moose_Wala_ft_Sunny_Malton___The_Kidd(256k)", title: "level", artist: "Sidhu Moose Wala", img: "sidhu" },
 //   { songName: "OLD_SKOOL__Full_Video__Prem_Dhillon_ft_Sidhu_Moose_Wala___The_Kidd___Nseeb___Rahul_Chahal__GoldMedia(256k)", title: "old skool", artist: "Sidhu Moose Wala", img: "sidhu" },
-//   { songName: "My_Prime", title: "my prime", artist: "Navaan Sandhu", img: "navaan" },
+  { songName: "My_Prime", title: "my prime", artist: "Navaan Sandhu", img: "navaan" },
 //   { songName: "Sidhu_Son__Official_Audio__Sidhu_Moose_Wala___The_Kidd___Moosetape(256k)", title: "sidhu son", artist: "Sidhu Moose Wala", img: "sidhu" },
-//   { songName: "So_High___Official_Music_Video___Sidhu_Moose_Wala_ft._BYG_BYRD___Humble_Music(256k)", title: "so high", artist: "Sidhu Moose Wala", img: "sidhu" },
+  { songName: "So_High___Official_Music_Video___Sidhu_Moose_Wala_ft._BYG_BYRD___Humble_Music(256k)", title: "so high", artist: "Sidhu Moose Wala", img: "sidhu" },
 //   { songName: "Plug_Talk_1", title: "Plug talk", artist: "Navaan Sandhu", img: "navaan" },
 //   { songName: "TIBEYAN_DA_PUTT__Full_Video__Sidhu_Moose_Wala___The_Kidd___Gold_Media___Latest_Punjabi_Song_2020(256k)", title: "tibeyan da putt", artist: "Sidhu Moose Wala", img: "sidhu" },
 //   { songName: "Sit Down Son - Navaan Sandhu", title: "sit down son", artist: "Navaan Sandhu", img: "navaan" },
@@ -215,9 +216,12 @@ songs.forEach((song, index) => {
 
 // toggle playlist on click
 playlistImg.addEventListener("click", () => {
-    playlistDiv.classList.toggle("hidden");
+    playlistDiv.classList.remove("hidden");
 });
 
+palylistBackBtn.addEventListener("click", () => {
+    playlistDiv.classList.add("hidden");
+})
 
 // //search song by using for of loop
 // searchInput.addEventListener("input", () => {
@@ -232,7 +236,6 @@ playlistImg.addEventListener("click", () => {
 //         }
 //     }
 // });
-
 
 
 // searching song by foreach loop + and if searched song not found than show no result found
@@ -292,7 +295,7 @@ music.addEventListener("timeupdate", (event) => {
     }
 
     localStorage.setItem(`songTime_${songIndex}`, currentTime);  
-    // ✅ Browser me current song ke liye playback time save kar rahe hai
+    // Browser me current song ke liye playback time save kar rahe hai
     // key = "songTime_0" ya "songTime_1" etc. aur value = currentTime (in seconds)
 });
 
@@ -304,7 +307,7 @@ list.addEventListener("click", () => {
     // taki next/prev aur playback state track ho sake
 
     localStorage.setItem("currentSongIndex", songIndex);  
-    // ✅ Browser me current song index save kar rahe hai, taaki page reload ke baad ye song wapas load ho
+    // Browser me current song index save kar rahe hai, taaki page reload ke baad ye song wapas load ho
 
     loadSong(songs[songIndex]);  
     // clicked song ka data (title, artist, audio src, image) load kar rahe hai UI me
